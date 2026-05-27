@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: frosty-kalam-07ed0829b2-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-1-backstractelb-b427c3-coll-3546c0ed173e4c7dbe2465c64658df86/ # e.g. /infallible-naveen-... frosty-kalam-07ed0829b2/
+  scaleTargetRef:
+    name: frosty-kalam-07ed0829b2-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: frosty-kalam-07ed0829b2-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
